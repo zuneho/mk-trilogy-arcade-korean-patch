@@ -20,6 +20,9 @@ rc2 를 쓰던 세이브가 있으면 첫 실행에 `CMOS INVALID` 화면이 한
 아래 표는 `release.py` 가 `release_manifest.json` 에서 만듭니다. 손으로 고치지 않습니다.
 
 <!-- HASH_TABLE_START -->
+<details>
+<summary>해시 펼치기 (원본 · 결과 · 첨부)</summary>
+
 | 항목 | 값 |
 | --- | --- |
 | 버전 | v1.0 (2027-01-01) |
@@ -106,6 +109,8 @@ rc2 를 쓰던 세이브가 있으면 첫 실행에 `CMOS INVALID` 화면이 한
 | 결과 `umk-u113.bin` SHA-256 | `7b883970d7a986a7f4c04c42e19f79e34fd81368423e4d0054271f5a9438927f` |
 | 첨부 `Mortal_Kombat_Trilogy_Arcade_rc3_KR_v1.0.html` | 614,551 바이트 · SHA-256 `dcf9d91fff17b4f0e3f16c88990e1a4c0d98e285635d91a88961a51e79d64b7d` |
 | 첨부 `Mortal_Kombat_Trilogy_Arcade_rc3_KR_v1.0_IPS.zip` | 82,984 바이트 · SHA-256 `2c80298a64353885c7f949e680f80f053df9bf61e54307ed8295982cffe34102` |
+
+</details>
 <!-- HASH_TABLE_END -->
 
 ## 한글화한 것

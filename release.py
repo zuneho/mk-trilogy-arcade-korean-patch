@@ -108,7 +108,9 @@ def hash_table(m: dict) -> str:
                  f"| 결과 `{name}` CRC32 | `{h['crc32']}` |", f"| 결과 `{name}` SHA-256 | `{h['sha256']}` |"]
     for name, h in m["assets"].items():
         rows += [f"| 첨부 `{name}` | {h['size']:,} 바이트 · SHA-256 `{h['sha256']}` |"]
-    return "\n".join(["| 항목 | 값 |", "| --- | --- |", *rows])
+    # 표가 길어 접어 둔다. summary 뒤와 표 뒤의 빈 줄이 있어야 GitHub 이 표로 그린다.
+    return "\n".join(["<details>", "<summary>해시 펼치기 (원본 · 결과 · 첨부)</summary>", "",
+                      "| 항목 | 값 |", "| --- | --- |", *rows, "", "</details>"])
 
 
 def same_outputs(a: Path, b: Path) -> None:
