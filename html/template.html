@@ -47,6 +47,13 @@ footer{padding:14px 34px;color:var(--muted);font-size:11px}
 #zoom{position:fixed;inset:0;display:none;place-items:center;background:#000e;cursor:zoom-out;z-index:9}
 #zoom img{width:min(96vw,1280px);max-height:94vh;object-fit:contain;border:0}
 @media(max-width:640px){section,header,footer{padding-left:18px;padding-right:18px}.hero{grid-template-columns:1fr}}
+a{color:var(--title)}.src{margin:0 0 12px;font-size:14px;overflow-wrap:anywhere}.btn.main{color:var(--shadow)}
+h1{font-size:clamp(28px,5.6vw,52px)}
+.hero{grid-template-columns:320px minmax(0,1fr)}
+.poster{width:100%;height:auto;image-rendering:auto}
+.shots{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.shots img{image-rendering:auto}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.shots{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -56,10 +63,10 @@ footer{padding:14px 34px;color:var(--muted);font-size:11px}
 <section class="hero__HERO_CLASS__">__POSTER__<div><h2>게임 소개</h2><p>__INTRO__</p><dl>__FACTS__</dl></div></section>
 <section><h2>한글 화면</h2><div class="shots">__SHOTS__</div></section>
 <section><h2>한글 패치</h2>
+<p class="src">원본은 <a href="https://arcadepatches.com/mk-trilogy/" target="_blank" rel="noopener">https://arcadepatches.com/mk-trilogy/</a> 의 rc3 kit 으로 만든 <code>mk3trlgy.zip</code> 입니다.</p>
 <label id="drop"><b>__INPUT_HINT__</b><span>파일은 이 브라우저 안에서만 처리됩니다</span><input type="file" id="source" multiple></label>
 <p id="msg" role="status"></p>
-<div class="row"><a class="btn main" id="dl">패치한 ROM 받기</a><a class="btn sub" id="ipsdl">IPS 패치만 받기</a></div>
-<p class="note">__INSTALL_NOTE__</p></section>
+<div class="row"><a class="btn main" id="dl">패치한 ROM 받기</a><a class="btn sub" id="ipsdl">IPS 패치만 받기</a></div></section>
 <section><h2>대상 ROM</h2><table><tr><th>대상</th><td>__ROM_VERSION__</td></tr><tr><th>번역 범위</th><td>__SCOPE__</td></tr></table></section>
 <footer>게임 ROM 은 포함되지 않습니다. 패치 데이터만 들어 있습니다.</footer>
 </main>

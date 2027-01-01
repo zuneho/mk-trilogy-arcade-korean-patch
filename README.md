@@ -6,14 +6,13 @@ rc3 만 지원합니다. rc2 나 다른 판에는 적용되지 않습니다.
 ![타이틀](docs/images/title.png)
 
 ## 적용 방법
-1. 아케이드 패치 사이트(arcadepatches.com)의 `mk-trilogy-rc3-kit.zip` 으로 **순정 rc3** 를 만듭니다.
+1. <https://arcadepatches.com/mk-trilogy/> 의 `mk-trilogy-rc3-kit.zip` 으로 **순정 rc3** 를 만듭니다.
    본인의 `umk3` `mk3` `mk2` `mk` 롬과 플레이스테이션판 디스크가 필요합니다.
    결과 중 `fbneo/mk3trlgy.zip` 이 원본입니다.
 2. [Releases](../../releases) 에서 `*_KR_v*.html` 을 내려받아 브라우저로 엽니다.
-3. 위의 `mk3trlgy.zip` 을 넣고 받은 파일을 RetroArch 의 `system\fbneo\patched\` 에 넣습니다.
+3. 위의 `mk3trlgy.zip` 을 넣으면 패치된 파일을 받습니다.
 4. 직접 적용하려면 `*_IPS.zip` 을 씁니다 (IPS 도구는 원본 검사를 하지 않습니다).
 
-되돌리기: 원본은 바뀌지 않습니다. 설치 위치에 넣은 패치 파일을 지우면 됩니다.
 rc2 를 쓰던 세이브가 있으면 첫 실행에 `CMOS INVALID` 화면이 한 번 나옵니다.
 
 ## 해시표
@@ -25,7 +24,7 @@ rc2 를 쓰던 세이브가 있으면 첫 실행에 `CMOS INVALID` 화면이 한
 
 | 항목 | 값 |
 | --- | --- |
-| 버전 | v1.0 (2027-01-01) |
+| 버전 | v1.1 (2027-01-01) |
 | 대상 | Mortal Kombat Trilogy / Arcade / arcadepatches.com MK Trilogy 아케이드 백포트 rc3 (FBNeo mk3trlgy.zip) |
 | 원본 `mk3trlgy.u54` 크기 | 1,048,576 바이트 |
 | 원본 `mk3trlgy.u54` CRC32 | `aecbbf21` |
@@ -107,8 +106,8 @@ rc2 를 쓰던 세이브가 있으면 첫 실행에 `CMOS INVALID` 화면이 한
 | 결과 `umk-u113.bin` 크기 | 1,048,576 바이트 |
 | 결과 `umk-u113.bin` CRC32 | `46193a91` |
 | 결과 `umk-u113.bin` SHA-256 | `7b883970d7a986a7f4c04c42e19f79e34fd81368423e4d0054271f5a9438927f` |
-| 첨부 `Mortal_Kombat_Trilogy_Arcade_rc3_KR_v1.0.html` | 614,551 바이트 · SHA-256 `dcf9d91fff17b4f0e3f16c88990e1a4c0d98e285635d91a88961a51e79d64b7d` |
-| 첨부 `Mortal_Kombat_Trilogy_Arcade_rc3_KR_v1.0_IPS.zip` | 82,984 바이트 · SHA-256 `2c80298a64353885c7f949e680f80f053df9bf61e54307ed8295982cffe34102` |
+| 첨부 `Mortal_Kombat_Trilogy_Arcade_rc3_KR_v1.1.html` | 948,733 바이트 · SHA-256 `3b8ce1a355efe2fea1ccd34cd5216db0389c479214d67ff42deafd218d9713d4` |
+| 첨부 `Mortal_Kombat_Trilogy_Arcade_rc3_KR_v1.1_IPS.zip` | 82,984 바이트 · SHA-256 `c46a001e9440281d86c68ed16a35d5f5a2bb0df8110f60b7947a2104dca0b6c2` |
 
 </details>
 <!-- HASH_TABLE_END -->

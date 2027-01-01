@@ -35,15 +35,14 @@ TARGETS: list[str] = [
     "umk-u110.bin", "umk-u111.bin", "umk-u112.bin", "umk-u113.bin",
 ]
 OUTPUT_NAME = "mk3trlgy.zip"
-INSTALL_NOTE = "설치: 받은 파일을 RetroArch 의 system\\fbneo\\patched 폴더에 복사하세요. 기존 롬은 그대로 두면 됩니다."
 STRICT_CRC = True                    # 위치를 옮겨 넣는 패치라 rc3 가 아닌 원본에는 적용하지 않는다
 DERIVED_FROM_THIRD_PARTY = True      # 이전 판(rc2) 한글 패치를 옮겨 만들었다. 공개 저장소에 릴리즈 금지
 
-HEADLINE = ("MK TRILOGY", "아케이드 rc3")
+HEADLINE = ("Mortal Kombat Trilogy", "")
 INTRO = "플레이스테이션판 모탈 컴뱃 트릴로지를 아케이드 기판으로 옮긴 백포트(rc3)의 비공식 한국어 패치입니다."
 FACTS: list[tuple[str, str]] = [("원작", "Midway"), ("백포트", "arcadepatches.com"), ("기판", "Midway Wolf Unit"), ("장르", "대전 격투")]
 SCOPE = "오프닝 이야기, 캐릭터 소개, 엔딩 글 등을 한글화했습니다. 타이틀 로고와 메뉴 제목, rc3 에 새로 생긴 메뉴는 영어 그대로입니다."
-SHOT_CAPTIONS: list[str] = ["오프닝 이야기", "카멜레온 소개", "캐멀레온 소개"]
+SHOT_CAPTIONS: list[str] = ["오프닝 이야기", "카멜레온 소개"]
 THEME = {"bg": "#0f0b0a", "panel": "#1a1210", "line": "#40261c", "text": "#f3ece6", "muted": "#b09c92",
          "head1": "#2a0f08", "head2": "#6b2a10", "title": "#ffd36a", "shadow": "#1c0803",
          "accent": "#d9561f", "accent2": "#8a3b9a", "chip": "#8f2416"}
@@ -151,7 +150,7 @@ def render_html(version: str, patches: list[dict], ips_name: str, ips_readme: st
         "__HERO_CLASS__": "" if images else " noposter",
         "__TITLE_EN__": html.escape(TITLE_EN), "__TITLE_KO__": html.escape(TITLE_KO),
         "__VERSION__": html.escape(version), "__SYSTEM__": html.escape(SYSTEM),
-        "__ROM_VERSION__": html.escape(ROM_VERSION), "__INSTALL_NOTE__": html.escape(INSTALL_NOTE),
+        "__ROM_VERSION__": html.escape(ROM_VERSION),
         "__INPUT_HINT__": "원본 ROM ZIP 을 여기에 놓거나 눌러서 선택 (분할 세트는 여러 개를 함께)" if SOURCE_KIND == "zip" else "원본 ROM 파일 선택",
     }
     for token, value in values.items():

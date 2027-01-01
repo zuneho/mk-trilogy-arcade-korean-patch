@@ -1,5 +1,5 @@
 {
- "version": "v1.0",
+ "version": "v1.1",
  "date": "2027-01-01",
  "game": "Mortal Kombat Trilogy / Arcade / arcadepatches.com MK Trilogy 아케이드 백포트 rc3 (FBNeo mk3trlgy.zip)",
  "source": {
@@ -152,19 +152,19 @@
   }
  },
  "assets": {
-  "Mortal_Kombat_Trilogy_Arcade_rc3_KR_v1.0.html": {
-   "size": 614551,
-   "sha256": "dcf9d91fff17b4f0e3f16c88990e1a4c0d98e285635d91a88961a51e79d64b7d"
+  "Mortal_Kombat_Trilogy_Arcade_rc3_KR_v1.1.html": {
+   "size": 948733,
+   "sha256": "3b8ce1a355efe2fea1ccd34cd5216db0389c479214d67ff42deafd218d9713d4"
   },
-  "Mortal_Kombat_Trilogy_Arcade_rc3_KR_v1.0_IPS.zip": {
+  "Mortal_Kombat_Trilogy_Arcade_rc3_KR_v1.1_IPS.zip": {
    "size": 82984,
-   "sha256": "2c80298a64353885c7f949e680f80f053df9bf61e54307ed8295982cffe34102"
+   "sha256": "c46a001e9440281d86c68ed16a35d5f5a2bb0df8110f60b7947a2104dca0b6c2"
   }
  },
  "verification": {
-  "reproducible_build": "통과",
-  "ips_apply": "통과",
-  "html_patcher": "통과",
-  "headless_run": "통과"
+  "reproducible_build": "원본 없이 두 번 생성 동일",
+  "ips_apply": "v1.0 과 같은 IPS",
+  "html_patcher": "v1.0 과 패치 데이터·스크립트 동일 (원본으로 다시 돌리지는 않음)",
+  "headless_run": "v1.0 과 같은 게임 패치라 생략"
  }
 }

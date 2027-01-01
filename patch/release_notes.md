@@ -1,12 +1,10 @@
-모탈 컴뱃 트릴로지 한글패치 v1.0
+모탈 컴뱃 트릴로지 한글패치 v1.1
 
-- rc3 용 첫 배포판. rc2 한글 패치(이지 페이탈리티 포함)를 rc3 로 옮겼습니다.
-- rc3 에 새로 생긴 카멜레온 소개와, 영어였던 캐멀레온 소개를 한글화했습니다.
+- 패처 화면만 바꿨습니다(게임 패치는 v1.0 과 같습니다): 제목, 박스아트 포스터, 백포트 페이지 링크, 한글 화면 크기, 설치 안내 문구 삭제.
 - 확인하지 못한 것: 엔딩 화면, 이지 페이탈리티 입력.
 
 ## 적용 방법
-`Mortal_Kombat_Trilogy_Arcade_rc3_KR_v1.0.html` 를 내려받아 브라우저로 열고 원본을 넣으면 `mk3trlgy.zip` 를 받습니다. IPS zip 은 직접 적용하려는 분용입니다.
-아래 원본 해시와 다르면 결과를 보장하지 않습니다.
+`Mortal_Kombat_Trilogy_Arcade_rc3_KR_v1.1.html` 를 내려받아 브라우저로 열고 원본을 넣으면 `mk3trlgy.zip` 를 받습니다. 원본은 https://arcadepatches.com/mk-trilogy/ 의 rc3 kit 으로 만듭니다.
 
 ## 해시
 <details>
@@ -14,7 +12,7 @@
 
 | 항목 | 값 |
 | --- | --- |
-| 버전 | v1.0 (2027-01-01) |
+| 버전 | v1.1 (2027-01-01) |
 | 대상 | Mortal Kombat Trilogy / Arcade / arcadepatches.com MK Trilogy 아케이드 백포트 rc3 (FBNeo mk3trlgy.zip) |
 | 원본 `mk3trlgy.u54` 크기 | 1,048,576 바이트 |
 | 원본 `mk3trlgy.u54` CRC32 | `aecbbf21` |
@@ -96,11 +94,7 @@
 | 결과 `umk-u113.bin` 크기 | 1,048,576 바이트 |
 | 결과 `umk-u113.bin` CRC32 | `46193a91` |
 | 결과 `umk-u113.bin` SHA-256 | `7b883970d7a986a7f4c04c42e19f79e34fd81368423e4d0054271f5a9438927f` |
-| 첨부 `Mortal_Kombat_Trilogy_Arcade_rc3_KR_v1.0.html` | 614,551 바이트 · SHA-256 `dcf9d91fff17b4f0e3f16c88990e1a4c0d98e285635d91a88961a51e79d64b7d` |
-| 첨부 `Mortal_Kombat_Trilogy_Arcade_rc3_KR_v1.0_IPS.zip` | 82,984 바이트 · SHA-256 `2c80298a64353885c7f949e680f80f053df9bf61e54307ed8295982cffe34102` |
+| 첨부 `Mortal_Kombat_Trilogy_Arcade_rc3_KR_v1.1.html` | 948,733 바이트 · SHA-256 `3b8ce1a355efe2fea1ccd34cd5216db0389c479214d67ff42deafd218d9713d4` |
+| 첨부 `Mortal_Kombat_Trilogy_Arcade_rc3_KR_v1.1_IPS.zip` | 82,984 바이트 · SHA-256 `c46a001e9440281d86c68ed16a35d5f5a2bb0df8110f60b7947a2104dca0b6c2` |
 
 </details>
-
-## 자동 검증
-- 두 번 빌드 동일 · IPS 적용 결과 동일 · HTML 패처 결과 동일
-- 창 없는 실행 검증: 통과
