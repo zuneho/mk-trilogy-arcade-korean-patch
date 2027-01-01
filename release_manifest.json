@@ -1,6 +1,6 @@
 {
- "version": "v1.0",
- "date": "2027-01-01",
+ "version": "v1.1",
+ "date": "2027-01-02",
  "game": "Mortal Kombat Trilogy / Arcade / arcadepatches.com MK Trilogy 아케이드 백포트 rc3 (FBNeo mk3trlgy.zip)",
  "source": {
   "kind": "zip",
@@ -81,17 +81,17 @@
   "files": {
    "mk3trlgy.u54": {
     "size": 1048576,
-    "crc32": "304e1824",
-    "md5": "c404276b740fbb300090d19a3cdb8078",
-    "sha1": "cf672fe48d5219832526521358970867bcb48bd6",
-    "sha256": "3dce3e520b0a4321e7654f59e0de874e8f4777ca8b422d484008b327c653cee7"
+    "crc32": "80ede722",
+    "md5": "a3bcc78d2f0a3c64e775f96e30f298fb",
+    "sha1": "21bdbc61a0983cb355216d5003267c1e30fc097d",
+    "sha256": "68aa80ba98940c5314909d8131f7ff75d614cd1bae0234a47fbd51091ea25a34"
    },
    "mk3trlgy.u63": {
     "size": 1048576,
-    "crc32": "94ab8c6f",
-    "md5": "7907776b73324f7e27d76e81efa1fe03",
-    "sha1": "65a2bfafb7d3a241e1ff1e1ebe7171c2440e0a59",
-    "sha256": "9ea50bd13f52911c025c41b7dbd6f8de2c11dd906614a8bbd3b2a3af0e633f01"
+    "crc32": "c0b2385e",
+    "md5": "0aaa2ce5c4bd25414b8373748d151241",
+    "sha1": "36d149b67f1e3292de37b252a4cd4b01c18efb92",
+    "sha256": "d14e2e97820656a1e60fb6e3734ed1bcaa09de91824d4409d0e5703abe660c07"
    },
    "mk3trlgy.u102": {
     "size": 1048576,
@@ -149,22 +149,38 @@
     "sha1": "79c9b38a918f573b628d15ded3131e6c3da99444",
     "sha256": "7b883970d7a986a7f4c04c42e19f79e34fd81368423e4d0054271f5a9438927f"
    }
+  },
+  "easyfatality": {
+   "mk3trlgy.u54": {
+    "size": 1048576,
+    "crc32": "f1c920d7",
+    "md5": "57e03f3ba6f8f75656256078d440a920",
+    "sha1": "59604bb92fc9583e3de7acf627c0bbc74326663b",
+    "sha256": "81b1df93665c769bbabb9e0f9a84c55927687566af3795dd58be481c9423075f"
+   },
+   "mk3trlgy.u63": {
+    "size": 1048576,
+    "crc32": "dc056bbf",
+    "md5": "0c2d701a63a94a5773bf8d1caec22dd6",
+    "sha1": "f7e25a764e7ca849c42b2502e8b90562f7e7b62a",
+    "sha256": "9503970a4bfb818afb730c8eb948555617829a3c207cd9a334c1607991a94e1e"
+   }
   }
  },
  "assets": {
-  "Mortal_Kombat_Trilogy_Arcade_rc3_KR_v1.0.html": {
-   "size": 948733,
-   "sha256": "be3799ef61947b945a0cc725a11ea041baef87b34221b6e99bb682b8d69616d8"
+  "Mortal_Kombat_Trilogy_Arcade_rc3_KR_v1.1.html": {
+   "size": 1052650,
+   "sha256": "87fced4d5bf3de3e34bc89152d0c05d68f4d48b150632bbf40de0e8237ba036b"
   },
-  "Mortal_Kombat_Trilogy_Arcade_rc3_KR_v1.0_IPS.zip": {
-   "size": 82984,
-   "sha256": "2c80298a64353885c7f949e680f80f053df9bf61e54307ed8295982cffe34102"
+  "Mortal_Kombat_Trilogy_Arcade_rc3_KR_v1.1_IPS.zip": {
+   "size": 162206,
+   "sha256": "67bc29de618675fcd644442195751d2f6f92dc9d74c35f5fa6636905e1436482"
   }
  },
  "verification": {
-  "reproducible_build": "원본 없이 두 번 생성 동일",
-  "ips_apply": "원본으로 검증한 첫 빌드와 IPS 동일",
-  "html_patcher": "원본으로 검증한 첫 빌드와 패치 데이터·스크립트 동일",
-  "headless_run": "같은 게임 패치를 첫 빌드에서 실행 확인"
+  "reproducible_build": "통과",
+  "ips_apply": "통과",
+  "html_patcher": "통과",
+  "headless_run": "통과"
  }
 }

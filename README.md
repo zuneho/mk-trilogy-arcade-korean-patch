@@ -25,7 +25,7 @@ rc2 를 쓰던 세이브가 있으면 첫 실행에 `CMOS INVALID` 화면이 한
 
 | 항목 | 값 |
 | --- | --- |
-| 버전 | v1.0 (2027-01-01) |
+| 버전 | v1.1 (2027-01-02) |
 | 대상 | Mortal Kombat Trilogy / Arcade / arcadepatches.com MK Trilogy 아케이드 백포트 rc3 (FBNeo mk3trlgy.zip) |
 | 원본 `mk3trlgy.u54` 크기 | 1,048,576 바이트 |
 | 원본 `mk3trlgy.u54` CRC32 | `aecbbf21` |
@@ -78,11 +78,11 @@ rc2 를 쓰던 세이브가 있으면 첫 실행에 `CMOS INVALID` 화면이 한
 | 원본 `umk-u113.bin` SHA1 | `7a77794628d749a6eca2968b3d47d4391a6c6923` |
 | 원본 `umk-u113.bin` SHA256 | `16dceae4215f4ad7a495d021d9cd19eb17478f1e2130dd706bb26bd709e33b6b` |
 | 결과 `mk3trlgy.u54` 크기 | 1,048,576 바이트 |
-| 결과 `mk3trlgy.u54` CRC32 | `304e1824` |
-| 결과 `mk3trlgy.u54` SHA-256 | `3dce3e520b0a4321e7654f59e0de874e8f4777ca8b422d484008b327c653cee7` |
+| 결과 `mk3trlgy.u54` CRC32 | `80ede722` |
+| 결과 `mk3trlgy.u54` SHA-256 | `68aa80ba98940c5314909d8131f7ff75d614cd1bae0234a47fbd51091ea25a34` |
 | 결과 `mk3trlgy.u63` 크기 | 1,048,576 바이트 |
-| 결과 `mk3trlgy.u63` CRC32 | `94ab8c6f` |
-| 결과 `mk3trlgy.u63` SHA-256 | `9ea50bd13f52911c025c41b7dbd6f8de2c11dd906614a8bbd3b2a3af0e633f01` |
+| 결과 `mk3trlgy.u63` CRC32 | `c0b2385e` |
+| 결과 `mk3trlgy.u63` SHA-256 | `d14e2e97820656a1e60fb6e3734ed1bcaa09de91824d4409d0e5703abe660c07` |
 | 결과 `mk3trlgy.u102` 크기 | 1,048,576 바이트 |
 | 결과 `mk3trlgy.u102` CRC32 | `21fb7547` |
 | 결과 `mk3trlgy.u102` SHA-256 | `54b281d5379e326ca1877404ec06b03700ca35806722537e08cdc25a5592b0fb` |
@@ -107,8 +107,12 @@ rc2 를 쓰던 세이브가 있으면 첫 실행에 `CMOS INVALID` 화면이 한
 | 결과 `umk-u113.bin` 크기 | 1,048,576 바이트 |
 | 결과 `umk-u113.bin` CRC32 | `46193a91` |
 | 결과 `umk-u113.bin` SHA-256 | `7b883970d7a986a7f4c04c42e19f79e34fd81368423e4d0054271f5a9438927f` |
-| 첨부 `Mortal_Kombat_Trilogy_Arcade_rc3_KR_v1.0.html` | 948,733 바이트 · SHA-256 `be3799ef61947b945a0cc725a11ea041baef87b34221b6e99bb682b8d69616d8` |
-| 첨부 `Mortal_Kombat_Trilogy_Arcade_rc3_KR_v1.0_IPS.zip` | 82,984 바이트 · SHA-256 `2c80298a64353885c7f949e680f80f053df9bf61e54307ed8295982cffe34102` |
+| 이지 페이탈리티 넣은 `mk3trlgy.u54` CRC32 | `f1c920d7` |
+| 이지 페이탈리티 넣은 `mk3trlgy.u54` SHA-256 | `81b1df93665c769bbabb9e0f9a84c55927687566af3795dd58be481c9423075f` |
+| 이지 페이탈리티 넣은 `mk3trlgy.u63` CRC32 | `dc056bbf` |
+| 이지 페이탈리티 넣은 `mk3trlgy.u63` SHA-256 | `9503970a4bfb818afb730c8eb948555617829a3c207cd9a334c1607991a94e1e` |
+| 첨부 `Mortal_Kombat_Trilogy_Arcade_rc3_KR_v1.1.html` | 1,052,650 바이트 · SHA-256 `87fced4d5bf3de3e34bc89152d0c05d68f4d48b150632bbf40de0e8237ba036b` |
+| 첨부 `Mortal_Kombat_Trilogy_Arcade_rc3_KR_v1.1_IPS.zip` | 162,206 바이트 · SHA-256 `67bc29de618675fcd644442195751d2f6f92dc9d74c35f5fa6636905e1436482` |
 
 </details>
 <!-- HASH_TABLE_END -->
