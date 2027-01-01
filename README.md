@@ -24,7 +24,7 @@ rc2 를 쓰던 세이브가 있으면 첫 실행에 `CMOS INVALID` 화면이 한
 
 | 항목 | 값 |
 | --- | --- |
-| 버전 | v1.1 (2027-01-01) |
+| 버전 | v1.0 (2027-01-01) |
 | 대상 | Mortal Kombat Trilogy / Arcade / arcadepatches.com MK Trilogy 아케이드 백포트 rc3 (FBNeo mk3trlgy.zip) |
 | 원본 `mk3trlgy.u54` 크기 | 1,048,576 바이트 |
 | 원본 `mk3trlgy.u54` CRC32 | `aecbbf21` |
@@ -106,8 +106,8 @@ rc2 를 쓰던 세이브가 있으면 첫 실행에 `CMOS INVALID` 화면이 한
 | 결과 `umk-u113.bin` 크기 | 1,048,576 바이트 |
 | 결과 `umk-u113.bin` CRC32 | `46193a91` |
 | 결과 `umk-u113.bin` SHA-256 | `7b883970d7a986a7f4c04c42e19f79e34fd81368423e4d0054271f5a9438927f` |
-| 첨부 `Mortal_Kombat_Trilogy_Arcade_rc3_KR_v1.1.html` | 948,733 바이트 · SHA-256 `3b8ce1a355efe2fea1ccd34cd5216db0389c479214d67ff42deafd218d9713d4` |
-| 첨부 `Mortal_Kombat_Trilogy_Arcade_rc3_KR_v1.1_IPS.zip` | 82,984 바이트 · SHA-256 `c46a001e9440281d86c68ed16a35d5f5a2bb0df8110f60b7947a2104dca0b6c2` |
+| 첨부 `Mortal_Kombat_Trilogy_Arcade_rc3_KR_v1.0.html` | 948,733 바이트 · SHA-256 `be3799ef61947b945a0cc725a11ea041baef87b34221b6e99bb682b8d69616d8` |
+| 첨부 `Mortal_Kombat_Trilogy_Arcade_rc3_KR_v1.0_IPS.zip` | 82,984 바이트 · SHA-256 `2c80298a64353885c7f949e680f80f053df9bf61e54307ed8295982cffe34102` |
 
 </details>
 <!-- HASH_TABLE_END -->
