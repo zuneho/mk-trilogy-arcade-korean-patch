@@ -36,7 +36,12 @@ TARGETS: list[str] = [
 ]
 OUTPUT_NAME = "mk3trlgy.zip"
 STRICT_CRC = True                    # 위치를 옮겨 넣는 패치라 rc3 가 아닌 원본에는 적용하지 않는다
-DERIVED_FROM_THIRD_PARTY = True      # 이전 판(rc2) 한글 패치를 옮겨 만들었다. 공개 저장소에 릴리즈 금지
+# rc2 한글 패치를 옮겨 만들었지만, 백포트 판의 한글화는 공개 게시한다 (저장소 소유자 결정 2027-01-02)
+DERIVED_FROM_THIRD_PARTY = False
+# 고를 수 있는 추가 기능: 한글 결과 위에 meta/ez/*.ips 를 덧붙인다
+OPTION = "easyfatality"
+OPTION_TARGETS = ["mk3trlgy.u54", "mk3trlgy.u63"]
+OPTION_OUTPUT = "mk3trlgy_easyfatality.zip"
 
 HEADLINE = ("Mortal Kombat Trilogy", "")
 INTRO = "플레이스테이션판 모탈 컴뱃 트릴로지를 아케이드 기판으로 옮긴 백포트(rc3)의 비공식 한국어 패치입니다."
@@ -131,7 +136,7 @@ def render_html(version: str, patches: list[dict], ips_name: str, ips_readme: st
     page = (ROOT / "html" / "template.html").read_text(encoding="utf-8-sig").replace("\r\n", "\n")
     data = {
         "title": TITLE_EN, "version": version, "kind": SOURCE_KIND, "output": OUTPUT_NAME,
-        "strict": STRICT_CRC, "files": patches, "ipsName": ips_name, "ipsReadme": ips_readme,
+        "strict": STRICT_CRC, "option": OPTION, "files": patches, "ipsName": ips_name, "ipsReadme": ips_readme,
     }
     images = sorted((ROOT / "html").glob("poster.*"))
     poster = f'<img class="poster" alt="타이틀" src="{data_url(images[0])}">' if images else ""
@@ -166,15 +171,30 @@ def render_html(version: str, patches: list[dict], ips_name: str, ips_readme: st
     return page
 
 
+def add_option(patches: list[dict], ips_entries: dict[str, bytes], option_ips: dict[str, bytes],
+               option_info: dict) -> None:
+    """옵션을 넣은 IPS 묶음(파일 전부, 한 폴더만 적용하면 된다)과 HTML 용 데이터를 덧붙인다."""
+    for p in patches:
+        name = p["name"]
+        if name in option_ips:
+            p["option"] = {"newcrc": option_info[name]["crc32"], "ips": base64.b64encode(option_ips[name]).decode()}
+        ips_entries[f"ips_{OPTION}/{name}.ips"] = option_ips.get(name, ips_entries[f"ips/{name}.ips"])
+
+
 def write_assets(version: str, out_dir: Path, patches: list[dict], ips_entries: dict[str, bytes],
-                 source_info: dict, result_info: dict) -> dict:
+                 source_info: dict, result_info: dict, option_info: dict) -> dict:
     """첨부 둘(IPS zip, HTML 패처)을 만든다. 원본 파일 없이 차분과 해시만 쓴다."""
     out_dir.mkdir(parents=True, exist_ok=True)
     ips_path = out_dir / f"{SLUG}_KR_{version}_IPS.zip"
     table = "\n".join(f"- ips/{p['name']}.ips -> {p['name']}  (원본 CRC32 {p['crc']}, "
                       f"{source_info[p['name']]['size']:,} 바이트 / 적용 후 {result_info[p['name']]['crc32']})" for p in patches)
+    option_table = "\n".join(f"- {n} 적용 후 {h['crc32']}" for n, h in option_info.items())
     readme = (f"{TITLE_EN} 한글패치 {version}\n대상: {ROM_VERSION}\n\n"
-              f"각 IPS 를 같은 이름의 원본 파일에 적용합니다. 원본은 따로 보관하세요.\n{table}\n\n"
+              f"둘 중 한 폴더만 골라, 그 안의 IPS 를 같은 이름의 순정 파일에 적용합니다. 원본은 따로 보관하세요.\n"
+              f"- ips/                한글화만\n"
+              f"- ips_{OPTION}/   한글화 + 이지 페이탈리티\n\n"
+              f"[한글화만]\n{table}\n\n"
+              f"[한글화 + 이지 페이탈리티] 아래 파일만 결과가 다릅니다\n{option_table}\n\n"
               f"IPS 도구는 CRC 를 검사하지 않습니다. 적용 전에 위 CRC32 를 확인하세요.\n"
               f"게임 원본 데이터는 들어 있지 않습니다.\n")
     P.write_zip(ips_path, {"README.txt": readme.encode("utf-8"), **ips_entries})
@@ -199,7 +219,10 @@ def package(version: str, out_dir: Path, manifest: dict, patch_dir: Path) -> dic
         ips_entries[f"ips/{name}.ips"] = ips
         patches.append({"name": name, "size": source_info[name]["size"], "crc": source_info[name]["crc32"],
                         "newcrc": result_info[name]["crc32"], "ips": base64.b64encode(ips).decode()})
-    return write_assets(version, out_dir, patches, ips_entries, source_info, result_info)
+    option_info = manifest["result"][OPTION]
+    option_ips = {name: (patch_dir / OPTION / f"{name}.ips").read_bytes() for name in OPTION_TARGETS}
+    add_option(patches, ips_entries, option_ips, option_info)
+    return write_assets(version, out_dir, patches, ips_entries, source_info, result_info, option_info)
 
 
 def build(sources: list[Path], version: str, out_dir: Path) -> dict:
@@ -236,13 +259,24 @@ def build(sources: list[Path], version: str, out_dir: Path) -> dict:
     else:
         output.write_bytes(files[OUTPUT_NAME])
 
-    assets = write_assets(version, out_dir, patches, ips_entries, source_info, result_info)
+    option_ips, option_info, option_files = {}, {}, dict(files)
+    for name in OPTION_TARGETS:
+        new = P.apply_ips(results[name], (ROOT / "meta" / "ez" / f"{name}.ips").read_bytes())
+        option_ips[name] = P.make_ips(originals[name], new)
+        if new == results[name] or P.apply_ips(originals[name], option_ips[name]) != new:
+            raise P.PatchError(f"옵션 IPS 가 잘못됐다: {name}")
+        option_info[name] = P.hashes(new)
+        option_files[keys[name]] = new
+    P.write_zip(out_dir / OPTION_OUTPUT, option_files)
+    add_option(patches, ips_entries, option_ips, option_info)
+
+    assets = write_assets(version, out_dir, patches, ips_entries, source_info, result_info, option_info)
 
     info = {
         "version": version,
         "game": f"{TITLE_EN} / {SYSTEM} / {ROM_VERSION}",
         "source": {"kind": SOURCE_KIND, "files": source_info},
-        "result": {"files": result_info},
+        "result": {"files": result_info, OPTION: option_info},
         "output": OUTPUT_NAME,
         "assets": assets,
         "output_hash": P.hashes(output.read_bytes()),

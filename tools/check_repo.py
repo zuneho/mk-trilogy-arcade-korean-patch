@@ -20,7 +20,8 @@ import build as B  # noqa: E402
 FORBIDDEN = {".sfc", ".smc", ".bin", ".rom", ".iso", ".cue", ".chd", ".gdi", ".zip", ".7z", ".rar", ".xdelta",
              ".ips", ".srm", ".state", ".ttf", ".otf", ".ttc", ".bdf", ".exe", ".dll", ".so"}
 # 예외는 'meta/…' 처럼 파일 하나씩 (.gitignore 의 ! 와 함께). 여기서는 빌드 입력인 이식 차분.
-ALLOWED: set[str] = {f"meta/port/{t}.ips" for t in B.TARGETS}
+ALLOWED: set[str] = ({f"meta/port/{t}.ips" for t in B.TARGETS}
+                     | {f"meta/ez/{t}.ips" for t in B.OPTION_TARGETS})
 KANA = re.compile("[\u3041-\u30fa\uff66-\uff9f]")
 
 
@@ -77,7 +78,8 @@ def check() -> list[str]:
     if (ROOT / ".git").exists():
         out = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z"], capture_output=True, check=True).stdout
         for name in filter(None, out.decode("utf-8").split("\0")):
-            if name in {f"patch/{t}.ips" for t in B.TARGETS}:
+            if name in ({f"patch/{t}.ips" for t in B.TARGETS}
+                        | {f"patch/{B.OPTION}/{t}.ips" for t in B.OPTION_TARGETS}):
                 continue          # 배포할 차분. release.py 가 검증해 커밋한다
             if name not in ALLOWED and (name.startswith(("work/", "out/", "dist/")) or Path(name).suffix.lower() in FORBIDDEN):
                 errors.append(f"올리면 안 되는 파일이 git 에 있다: {name}")

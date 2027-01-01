@@ -24,6 +24,7 @@ HARNESS = """<script>
     const names = __NAMES__, dt = new DataTransfer();
     for (let i = 0; i < names.length; i++)
       dt.items.add(new File([await (await fetch('/source/' + i)).blob()], names[i]));
+    for (const id of __CHECKS__) document.getElementById(id).checked = true;
     const input = document.getElementById('source');
     input.files = dt.files;
     input.dispatchEvent(new Event('change'));
@@ -56,14 +57,14 @@ def find_browser() -> str:
     raise RuntimeError("Edge/Chrome 을 찾지 못했다. 환경변수 PATCH_BROWSER 에 실행 파일 경로를 지정한다.")
 
 
-def run_html(html_path: Path, sources: list[Path], timeout: int = 180) -> dict:
+def run_html(html_path: Path, sources: list[Path], timeout: int = 180, checks: tuple[str, ...] = ()) -> dict:
     """반환: {"ok": bool, "msg": 화면 문구, "kind": ""|"warn", "name": 파일 이름, "data": bytes, "ips": IPS 버튼의 zip bytes}"""
     names = json.dumps([s.name for s in sources]).replace("<", "\\u003c")
     page = html_path.read_text(encoding="utf-8")
     head, sep, tail = page.rpartition("</body>")
     if not sep:
         raise RuntimeError("HTML 에 </body> 가 없다")
-    page_bytes = (head + HARNESS.replace("__NAMES__", names) + sep + tail).encode("utf-8")
+    page_bytes = (head + HARNESS.replace("__NAMES__", names).replace("__CHECKS__", json.dumps(list(checks))) + sep + tail).encode("utf-8")
     result: dict = {}
     done = threading.Event()
 

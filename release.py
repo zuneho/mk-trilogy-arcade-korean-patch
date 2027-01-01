@@ -106,6 +106,9 @@ def hash_table(m: dict) -> str:
     for name, h in m["result"]["files"].items():
         rows += [f"| 결과 `{name}` 크기 | {h['size']:,} 바이트 |",
                  f"| 결과 `{name}` CRC32 | `{h['crc32']}` |", f"| 결과 `{name}` SHA-256 | `{h['sha256']}` |"]
+    for name, h in m["result"][B.OPTION].items():
+        rows += [f"| 이지 페이탈리티 넣은 `{name}` CRC32 | `{h['crc32']}` |",
+                 f"| 이지 페이탈리티 넣은 `{name}` SHA-256 | `{h['sha256']}` |"]
     for name, h in m["assets"].items():
         rows += [f"| 첨부 `{name}` | {h['size']:,} 바이트 · SHA-256 `{h['sha256']}` |"]
     # 표가 길어 접어 둔다. summary 뒤와 표 뒤의 빈 줄이 있어야 GitHub 이 표로 그린다.
@@ -140,14 +143,21 @@ def verify_ips(out: Path, info: dict, sources: list[Path], base: dict) -> None:
     files, keys = B.load_originals(sources, base)
     ips_zip = next(out / n for n in info["assets"] if n.endswith("_IPS.zip"))
     patches = dict(P.read_zip(ips_zip))
-    for name in info["result"]["files"]:
-        files[keys[name]] = P.apply_ips(files[keys[name]], patches[f"ips/{name}.ips"])
-    compare(built_files(out, info), files, "IPS 적용")
+    for folder, output in (("ips", info["output"]), (f"ips_{B.OPTION}", B.OPTION_OUTPUT)):
+        result = dict(files)
+        for name in info["result"]["files"]:
+            result[keys[name]] = P.apply_ips(files[keys[name]], patches[f"{folder}/{name}.ips"])
+        compare(dict(P.read_zip(out / output)), result, f"IPS 적용 ({folder})")
 
 
 def verify_html(out: Path, info: dict, sources: list[Path]) -> None:
     page = next(out / n for n in info["assets"] if n.endswith(".html"))
-    got = html_check.run_html(page, sources)
+    for checks, output in (((), info["output"]), (("option",), B.OPTION_OUTPUT)):
+        verify_page(page, out, info, sources, checks, output)
+
+
+def verify_page(page: Path, out: Path, info: dict, sources: list[Path], checks: tuple, output: str) -> None:
+    got = html_check.run_html(page, sources, checks=checks)
     if not got.get("ok"):
         raise Stop(f"HTML 패처 실패: {got.get('msg')}")
     if got.get("kind") == "warn":
@@ -161,7 +171,8 @@ def verify_html(out: Path, info: dict, sources: list[Path]) -> None:
         tmp.unlink()
     else:
         actual = {info["output"]: got["data"]}
-    compare(built_files(out, info), actual, "HTML 패처")
+    expected = dict(P.read_zip(out / output)) if info["source"]["kind"] == "zip" else built_files(out, info)
+    compare(expected, actual, f"HTML 패처 ({output})")
     # HTML 의 'IPS 패치만 받기' 도 릴리즈의 IPS zip 과 같은 내용이어야 한다.
     ips_zip = next(out / n for n in info["assets"] if n.endswith("_IPS.zip"))
     tmp = out.parent / "html_ips.zip"
@@ -238,9 +249,10 @@ def release(a: argparse.Namespace) -> None:
     verify_ips(out, info, sources, base)
     if RUN_CHECK.is_file():
         step("창 없는 실행 검증 (tools/verify_run.py)")
-        proc = subprocess.run([sys.executable, "-B", str(RUN_CHECK), str(out / info["output"])], cwd=ROOT)
-        if proc.returncode:
-            raise Stop("실행 검증 실패")
+        for output in (info["output"], B.OPTION_OUTPUT):
+            proc = subprocess.run([sys.executable, "-B", str(RUN_CHECK), str(out / output)], cwd=ROOT)
+            if proc.returncode:
+                raise Stop(f"실행 검증 실패: {output}")
     step("HTML 패처를 창 없는 브라우저에서 돌려 파일 단위 대조")
     verify_html(out, info, sources)
 
@@ -253,7 +265,8 @@ def release(a: argparse.Namespace) -> None:
     head, rest = readme.split(TABLE_START)
     readme_new = f"{head}{TABLE_START}\n{hash_table(manifest)}\n{TABLE_END}{rest.split(TABLE_END)[1]}"
     notes = (f"{notes_body}\n\n## 적용 방법\n`{next(n for n in info['assets'] if n.endswith('.html'))}` 를 내려받아 브라우저로 열고 "
-             f"원본을 넣으면 `{info['output']}` 를 받습니다. IPS zip 은 직접 적용하려는 분용입니다.\n"
+             f"원본을 넣으면 `{info['output']}` 를 받습니다. 이지 페이탈리티는 체크해서 넣습니다.\n"
+             f"IPS zip 은 직접 적용하려는 분용이며 `ips/`(한글화만)와 `ips_{B.OPTION}/`(한글화 + 이지 페이탈리티) 중 하나를 씁니다.\n"
              f"아래 원본 해시와 다르면 결과를 보장하지 않습니다.\n\n## 해시\n{hash_table(manifest)}\n\n"
              f"## 자동 검증\n- 두 번 빌드 동일 · IPS 적용 결과 동일 · HTML 패처 결과 동일\n- 창 없는 실행 검증: {run_check}\n")
     notes_path = work / "release_notes.md"
@@ -264,9 +277,13 @@ def release(a: argparse.Namespace) -> None:
     patch_new = work / "patch"
     patch_new.mkdir()
     ips_zip = next(out / n for n in info["assets"] if n.endswith("_IPS.zip"))
-    for name, data in P.read_zip(ips_zip):
+    entries = dict(P.read_zip(ips_zip))
+    (patch_new / B.OPTION).mkdir()
+    for name, data in entries.items():
         if name.startswith("ips/"):
             (patch_new / name[4:]).write_bytes(data)
+    for name in B.OPTION_TARGETS:
+        (patch_new / B.OPTION / f"{name}.ips").write_bytes(entries[f"ips_{B.OPTION}/{name}.ips"])
     (patch_new / "release_notes.md").write_text(f"{title}\n\n{notes}", encoding="utf-8", newline="\n")
     if B.package(tag, work / "package", manifest, patch_new) != info["assets"]:
         raise Stop("차분만으로 만든 첨부가 원본에서 빌드한 것과 다르다")

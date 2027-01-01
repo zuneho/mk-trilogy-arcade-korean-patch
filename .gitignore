@@ -32,3 +32,5 @@ __pycache__/
 # 예외는 '!meta/파일이름' 으로 하나씩 (tools/check_repo.py 의 ALLOWED 에도 적는다)
 # 예외: 순정 rc3 -> 한글 이식 차분 (빌드 입력)
 !meta/port/*.ips
+!meta/ez/*.ips
+!patch/easyfatality/*.ips

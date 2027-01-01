@@ -41,6 +41,10 @@ figure{margin:0}figcaption{margin-top:6px;color:var(--muted);font-size:12px}
 .main{background:linear-gradient(180deg,var(--title),var(--accent));color:var(--shadow)}
 .sub{color:var(--text);border:2px solid var(--accent2)}
 .btn:not([href]){opacity:.45;pointer-events:none}
+#opt{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer}
+#opt:has(:checked){border-color:var(--accent)}
+#opt input{width:18px;height:18px;margin:3px 0 0;flex:none;accent-color:var(--accent)}
+#opt b{display:block}#opt span{color:var(--muted);font-size:12px}#opt b{color:var(--text);font-size:15px}
 .note{margin:12px 0 0;color:var(--muted);font-size:13px}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}th{width:130px;color:var(--muted);font-weight:600}
 footer{padding:14px 34px;color:var(--muted);font-size:11px}
@@ -64,6 +68,7 @@ h1{font-size:clamp(28px,5.6vw,52px)}
 <section><h2>한글 화면</h2><div class="shots">__SHOTS__</div></section>
 <section><h2>한글 패치</h2>
 <p class="src">원본은 <a href="https://arcadepatches.com/mk-trilogy/" target="_blank" rel="noopener">https://arcadepatches.com/mk-trilogy/</a> 의 rc3 kit 으로 만든 <code>mk3trlgy.zip</code> 입니다.</p>
+<label id="opt"><input type="checkbox" id="option"><span><b>이지 페이탈리티 넣기</b>FINISH HER 에서 가드를 누른 채 공격 버튼을 누르면 페이탈리티·프렌드십이 나갑니다. 끄면 한글화만 합니다.</span></label>
 <label id="drop"><b>__INPUT_HINT__</b><span>파일은 이 브라우저 안에서만 처리됩니다</span><input type="file" id="source" multiple></label>
 <p id="msg" role="status"></p>
 <div class="row"><a class="btn main" id="dl">패치한 ROM 받기</a><a class="btn sub" id="ipsdl">IPS 패치만 받기</a></div></section>
@@ -200,7 +205,7 @@ function resolve(files, target) {
   return sized.find(n => hex(crc32(files.get(n))) === target.crc) || sized[0];
 }
 
-async function patch(inputs) {
+async function patch(inputs, withOption) {
   const files = await loadFiles(inputs), warnings = [];
   for (const target of DATA.files) {
     const key = resolve(files, target), source = files.get(key), match = hex(crc32(source)) === target.crc;
@@ -208,8 +213,9 @@ async function patch(inputs) {
       if (DATA.strict) throw new Error(target.name + ': 원본 CRC 가 다릅니다 (필요 ' + target.crc + ').');
       warnings.push(target.name + ': 원본 CRC 가 기준(' + target.crc + ')과 다릅니다. 적용은 했지만 정상 동작을 보장하지 않습니다.');
     }
-    const result = applyIps(source, Uint8Array.from(atob(target.ips), c => c.charCodeAt(0)));
-    if (match && hex(crc32(result)) !== target.newcrc) throw new Error(target.name + ': 패치 결과 검사에 실패했습니다.');
+    const pick = withOption && target.option ? target.option : target;
+    const result = applyIps(source, Uint8Array.from(atob(pick.ips), c => c.charCodeAt(0)));
+    if (match && hex(crc32(result)) !== pick.newcrc) throw new Error(target.name + ': 패치 결과 검사에 실패했습니다.');
     files.set(key, result);
   }
   const blob = DATA.kind === 'file' ? new Blob([files.get(DATA.output)]) : await writeZip(files);
@@ -227,24 +233,32 @@ async function run(inputs) {
   if (!inputs.length) return say('');
   say('패치하는 중...');
   try {
-    const { blob, warnings } = await patch(inputs);
+    const withOption = $('option').checked;
+    const { blob, warnings } = await patch(inputs, withOption);
     if (mine !== turn) return;
     url = URL.createObjectURL(blob);
     $('dl').href = url;
     $('dl').download = DATA.output;
-    say(warnings.length ? warnings.join('\n') : '완료. 아래 버튼으로 받으세요.', warnings.length ? 'warn' : '');
+    const what = withOption ? '한글화 + 이지 페이탈리티' : '한글화만';
+    say(warnings.length ? warnings.join('\n') : '완료 (' + what + '). 아래 버튼으로 받으세요.', warnings.length ? 'warn' : '');
   } catch (e) {
     if (mine === turn) say(e.message, 'bad');
   }
 }
-$('source').addEventListener('change', e => run([...e.target.files]));
+let chosen = [];
+const take = list => run(chosen = [...list]);
+$('source').addEventListener('change', e => take(e.target.files));
+// 원본을 넣은 뒤에 옵션을 바꾸면 다시 만든다
+$('option').addEventListener('change', () => run(chosen));
 $('drop').addEventListener('dragover', e => { e.preventDefault(); $('drop').classList.add('over'); });
 $('drop').addEventListener('dragleave', () => $('drop').classList.remove('over'));
-$('drop').addEventListener('drop', e => { e.preventDefault(); $('drop').classList.remove('over'); run([...e.dataTransfer.files]); });
+$('drop').addEventListener('drop', e => { e.preventDefault(); $('drop').classList.remove('over'); take(e.dataTransfer.files); });
 // IPS 묶음은 릴리즈의 IPS zip 과 같은 내용이다. 원본 ROM 없이 받을 수 있다.
 (async () => {
   const files = new Map([['README.txt', new TextEncoder().encode(DATA.ipsReadme)]]);
-  for (const t of DATA.files) files.set('ips/' + t.name + '.ips', Uint8Array.from(atob(t.ips), c => c.charCodeAt(0)));
+  const bytes = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  for (const t of DATA.files) files.set('ips/' + t.name + '.ips', bytes(t.ips));
+  for (const t of DATA.files) files.set('ips_' + DATA.option + '/' + t.name + '.ips', bytes((t.option || t).ips));
   $('ipsdl').href = URL.createObjectURL(await writeZip(files));
   $('ipsdl').download = DATA.ipsName;
 })();
